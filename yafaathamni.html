@@ -1,0 +1,30 @@
+<?php
+// Database connection (ضعيف بدون حماية)
+$conn = mysqli_connect("localhost", "root", "", "test_db");
+
+// أخذ البيانات من المستخدم مباشرة (خطير)
+$username = $_GET['username'];
+$password = $_GET['password'];
+
+// ❌ SQL Injection vulnerability
+$query = "SELECT * FROM users WHERE username = '$username' AND password = '$password'";
+
+$result = mysqli_query($conn, $query);
+
+// عرض النتيجة
+if (mysqli_num_rows($result) > 0) {
+    echo "Welcome " . $username;
+} else {
+    echo "Invalid login";
+}
+
+// ❌ XSS vulnerability
+echo "<h1>Hello " . $_GET['username'] . "</h1>";
+
+// ❌ معلومات حساسة (Hardcoded)
+$api_key = "123456789SECRET";
+
+// ❌ عدم التحقق من المدخلات
+$file = $_GET['file'];
+include($file);
+?>
